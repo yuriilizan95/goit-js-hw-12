@@ -8,6 +8,7 @@ const lightbox = new SimpleLightbox('.gallery a', {
 
 const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
+export const loadMoreBtn = document.querySelector('.load-more-btn');
 
 export function createGallery(items) {
     const markup = items.map(({ webformatURL, largeImageURL, tags, likes, views, comments, downloads }) =>
@@ -27,7 +28,7 @@ export function createGallery(items) {
     `
     ).join("");
 
-    gallery.innerHTML = markup;
+    gallery.insertAdjacentHTML('beforeend', markup);
 
     lightbox.refresh();
 
@@ -43,4 +44,12 @@ export function showLoader() {
 
 export function hideLoader() {
   loader.classList.add('is-hidden');
+}
+
+ export function showLoadMoreBtn() {
+  loadMoreBtn.classList.remove('is-hidden');
+}
+
+ export function hideLoadMoreBtn() {
+  loadMoreBtn.classList.add('is-hidden');
 }

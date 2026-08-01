@@ -41,7 +41,7 @@ form.addEventListener('submit', async event => {
     }
 
     createGallery(data.hits);
-console.log(data.totalHits)
+
     if (data.totalHits > 15) {
       showLoadMoreBtn();
     } else {

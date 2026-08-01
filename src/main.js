@@ -25,14 +25,11 @@ form.addEventListener('submit', async event => {
   query = userQuery;
   page = 1;
 
-
-  hideLoadMoreBtn(); 
-
+  hideLoadMoreBtn();
   clearGallery();
   showLoader();
 
   try {
-   
     const data = await getImagesByQuery(query, page);
 
     if (!data.hits || data.hits.length === 0) {
@@ -44,12 +41,15 @@ form.addEventListener('submit', async event => {
     }
 
     createGallery(data.hits);
-
-    
-      if (data.totalHits > 15) {
-          showLoadMoreBtn();
-      }
-
+console.log(data.totalHits)
+    if (data.totalHits > 15) {
+      showLoadMoreBtn();
+    } else {
+      iziToast.info({
+        message: "We're sorry, but you've reached the end of search results.",
+        position: 'topRight',
+      });
+    }
   } catch (error) {
     console.error(error);
     iziToast.error({
@@ -62,42 +62,36 @@ form.addEventListener('submit', async event => {
   }
 });
 
-
 loadMoreBtn.addEventListener('click', async () => {
-  
   page += 1;
 
+  hideLoadMoreBtn();
   showLoader();
 
   try {
-    
     const data = await getImagesByQuery(query, page);
 
+    createGallery(data.hits);
 
-      createGallery(data.hits); 
-      
-      const card = document.querySelector('.gallery-item');
-
-      if (card) {
-          const cardHeight = card.getBoundingClientRect().height;
-          window.scrollBy({
-              top: cardHeight * 2,
-              behavior: 'smooth',
-  });
-}
+    const card = document.querySelector('.gallery-item');
+    if (card) {
+      const cardHeight = card.getBoundingClientRect().height;
+      window.scrollBy({
+        top: cardHeight * 2,
+        behavior: 'smooth',
+      });
+    }
 
     const totalPages = Math.ceil(data.totalHits / 15);
 
-      if (page >= totalPages) {
-        
-      hideLoadMoreBtn();
-      
+    if (page >= totalPages) {
       iziToast.info({
         message: "We're sorry, but you've reached the end of search results.",
         position: 'topRight',
       });
+    } else {
+      showLoadMoreBtn();
     }
-
   } catch (error) {
     console.error(error);
     iziToast.error({
